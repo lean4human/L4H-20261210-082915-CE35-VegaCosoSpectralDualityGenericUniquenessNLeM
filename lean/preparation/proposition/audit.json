@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality of the dimensions is included. The open-simplex condition applies to the distinguished point, and the closed simplex supplies the competitors.",
+      "clause": "dimensions-and-base-data",
+      "conclusion": "For each admissible input the target requires a generic perturbation set with an all-level uniqueness property. The matrix and the distinguished distribution remain fixed inside that requirement.",
+      "definitions": "The matrix has one row per mode and one column per site. The distinguished distribution is a real vector on the site index, with positive coordinates summing to one.",
+      "dependencies": "The input types and inequalities are explicit in the target. No Markov realisation, full-rank condition, or skeleton relation is required by Proposition 4.16.",
+      "hypotheses": "Both dimensions are at least two and the number of modes is at most the number of sites. The entries of A and of the distinguished distribution are strictly positive, and beta is a positive real.",
+      "nonvacuity": "Constant positive amplitudes and a uniform probability vector are admissible in the base domain. The fixed upstream declaration explicitly instantiates both dimensions at two.",
+      "quantifiers": "The outer binders range over every pair of natural dimensions and every permitted choice of amplitudes, distinguished distribution, scalar and spectral family before a generic set is chosen.",
+      "scope_and_credit": "Proposition 4.15 supplies the base data. The final sentence of the full-rank paragraph in Section 9 of Vega Coso changes the dimension range in Proposition 4.16 to include equality and strict inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints zero and one are excluded. Every interior real value is included, with no further domain restriction arising from a stochastic model.",
+      "clause": "spectral-family-H1",
+      "conclusion": "The genericity and uniqueness assertion is conditional on this family hypothesis and the remaining hypotheses of Proposition 4.16.",
+      "definitions": "The type Set.Ioo (0 : ℝ) 1 is the open interval with real endpoints zero and one. LinearIndependent ℝ f is independence in the real vector space of functions on this interval.",
+      "dependencies": "Section 2.2 states H1 and permits abstract spectral functions. The corresponding interval and linear-independence assumptions occur together on lines 9 and 12 of the target.",
+      "hypotheses": "H1 requires real linear independence of the indexed family and makes no continuity, positivity, or probabilistic representation assumption on the individual functions.",
+      "nonvacuity": "At two modes the fixed upstream evidence uses the constant-one function and the identity on the interval and supplies their independence.",
+      "quantifiers": "There is one real-valued function for every mode. The family is fixed before the perturbation set and the running spectral parameter ranges over the same interval throughout.",
+      "scope_and_credit": "Vega Coso states H1 in Section 2.2 and invokes it in Proposition 4.16. The formalisation retains the original family rather than selecting particular spectral functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero perturbation belongs to the ambient space. Membership in this space alone imposes neither positivity of B nor the full-rank or duality axiom.",
+      "clause": "perturbation-kernel",
+      "conclusion": "At the distinguished distribution the kernel equation gives a denominator equal to the numerator multiplied by (1 + beta). Under H2 their ratio is the baseline value written in the manuscript.",
+      "definitions": "The subtype condition D.mulVec π = 0 represents the row-by-row vanishing of the weighted column sum. The expression β * A ν z + D.1 ν z is the corresponding entry of B.",
+      "dependencies": "The explicit matrix subtype appears both in the choice of G and in the universal quantifier over D. B is substituted in both its uses in the target.",
+      "hypotheses": "The kernel equation is required of every perturbation. The applicable positivity condition is H2 on the spectral sum and is checked in the uniqueness implication.",
+      "nonvacuity": "The first weight is positive, so the other columns may be chosen freely and the first recovered from the kernel equation. The perturbation space is not empty or forced to consist only of zero.",
+      "quantifiers": "The perturbation is taken from the space determined by the already fixed distinguished distribution. Each member gives a single new amplitude matrix through the displayed affine formula.",
+      "scope_and_credit": "The affine perturbation and baseline level are from the proof of Vega Coso Proposition 4.15. Proposition 4.16 uses the same perturbation space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All sites are tested even if an eventual competitor assigns zero probability to some of them. Both sums run over the entire finite set of modes.",
+      "clause": "spectral-sums-and-H2",
+      "conclusion": "Only perturbations satisfying H2 trigger the uniqueness implication. The repeated s expression in the denominator agrees with the expression tested by the hypothesis.",
+      "definitions": "The mode sum defining u uses only A. The mode sum defining s uses A plus B, with the entry β * A ν z + D.1 ν z substituted for B in the target.",
+      "dependencies": "Equation (1) supplies the sums and Section 2.2 supplies H2. The target inlines the u sum on line 27 and the s sum on lines 23 and 28.",
+      "hypotheses": "H2 requires every s value to be strictly positive. H1 is a separate assumption on the base family and cannot substitute for this positivity condition.",
+      "nonvacuity": "The fixed upstream badSet supplies perturbations satisfying H2 and hence witnesses that the relevant condition is active in the refutation.",
+      "quantifiers": "H2 ranges over every site and every spectral parameter for each individual perturbation under consideration, after the requirement that it belong to G.",
+      "scope_and_credit": "The formulas are Vega Coso equations for the analytic setting without using the identity that would follow from the separate duality axiom.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero comparator coordinates are explicitly allowed. The denominator remains positive at a vertex of the simplex because H2 holds at every site.",
+      "clause": "coupling-and-closed-simplex",
+      "conclusion": "Insensitivity is the stated equality of the ratio to one fixed real level on the entire spectral interval, as in Definition 2.2.",
+      "definitions": "The Lean ratio is the weighted sum of the u values divided by the weighted sum of the s values. Its outer sums are over sites and each inner sum is over modes.",
+      "dependencies": "Section 2.2 equation (2), its positivity discussion, and Definition 2.2 fix this ratio and its domain. The Lean statement uses real division with the same effective nonzero denominator.",
+      "hypotheses": "The comparator has nonnegative site weights summing to one. H2 yields a strictly positive denominator because at least one of these weights is positive.",
+      "nonvacuity": "The distinguished vector itself belongs to the closed simplex, and the manuscript baseline identity gives its constant level when H2 holds.",
+      "quantifiers": "The same probability vector is used in the numerator and denominator, and the identity to its selected level is evaluated at every spectral parameter.",
+      "scope_and_credit": "The ratio and insensitivity definitions belong to Vega Coso. The notation q in the manuscript and π′ in the target indicate the same competitor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The measure and topology are relative to the perturbation space. Density alone cannot authorize removal of a nonempty relatively open family of counterexamples.",
+      "clause": "open-dense-and-null-complement",
+      "conclusion": "The exact positive claim requires a relatively open dense set with Lebesgue-null complement and the stated uniqueness at every applicable member of that set.",
+      "definitions": "Openness and density are in the topology of the real matrix subtype satisfying the kernel equation. Volume measures the image of the complement of G in the coordinates of that subtype.",
+      "dependencies": "The null-complement condition is explicit in Proposition 4.16 and lines 15 through 19 of the target. Dropping it yields the claim refuted by the separately attributed upstream declaration.",
+      "hypotheses": "All three conditions are required of one and the same set G. They are set conditions on the entire perturbation space, with H2 checked only for the subsequent implication.",
+      "nonvacuity": "The perturbation subtype contains zero and has a finite-dimensional coordinate model. Density is a real condition on where G meets nonempty relatively open sets.",
+      "quantifiers": "For each admissible choice of base data there must exist a G before quantification over its perturbations, competitors, and levels.",
+      "scope_and_credit": "The complete genericity requirement belongs to Vega Coso Proposition 4.16 and is retained when registering the extension question. TrureTuring supplies the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis m at least two ensures a nonfirst column exists. Invertible linear changes of coordinates preserve which subsets have Lebesgue measure zero.",
+      "clause": "first-column-coordinates",
+      "conclusion": "This is a linear isomorphism with a real space of dimension N times (m minus one). Standard product Lebesgue measure in these coordinates gives the intrinsic null-set condition.",
+      "definitions": "Lean Fin m is zero-indexed. The condition z.val ≠ 0 keeps the other columns, and the target takes the volume of the image of the complement under this map.",
+      "dependencies": "The dimension in the proof of Proposition 4.16 identifies the ambient finite-dimensional space. The frozen manuscript specifies the coordinate choice implemented by the target.",
+      "hypotheses": "The first entry of the distinguished vector is positive. The equation on each row therefore determines the discarded entry uniquely and linearly from the retained entries.",
+      "nonvacuity": "Every array of retained entries extends to one element of the perturbation subtype. The zero array extends to the zero perturbation.",
+      "quantifiers": "The coordinate map applies to each matrix in the perturbation subtype. Its output is a real coordinate for each pair of a mode index and a nonfirst site index.",
+      "scope_and_credit": "The coordinate implementation belongs to the portal formalisation. It preserves the null-complement requirement stated by Vega Coso.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boundary competitors are included. The requirement covers the baseline level and every other real level, and the inner quantifier never includes the interval endpoints.",
+      "clause": "global-uniqueness-at-any-level",
+      "conclusion": "The implication concludes that the competitor equals the distinguished distribution. Together with its baseline identity this gives the at-any-level uniqueness stated in Proposition 4.16.",
+      "definitions": "Insensitivity at a level means constancy of the coupling ratio at that level for all γ in the open interval. Equality of distributions is equality of the full site vectors.",
+      "dependencies": "The full statement uses the ratio from Definition 2.2 and preserves the direction of the uniqueness implication. The proof of its negation is a separate submission to the same frozen target.",
+      "hypotheses": "The applicable premises are membership in G, H2, the closed-simplex conditions, and constancy of the ratio. There is no restriction of the real level to the baseline level.",
+      "nonvacuity": "The baseline distribution is itself insensitive under H2. In the cited refutation the equality case N = m = 2 gives an H2-admissible open family with a different interior insensitive distribution.",
+      "quantifiers": "For every D in G satisfying H2 the target quantifies over every closed-simplex competitor and every real c. The ratio premise then quantifies over all spectral parameters for the fixed pair.",
+      "scope_and_credit": "Vega Coso posed the extension in Section 9. The fixed TrureTuring result refutes the universal statement at N = m = 2. The evidence supplied here gives no settlement for the strict subrange.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c453a47f7098d9d1faa5d31afaca0f6fd26397fe89edac3a9354bcb6db4c91c",
+  "repository": "lean4human/L4H-20261210-082915-CE35-VegaCosoSpectralDualityGenericUniquenessNLeM",
+  "reviewer_operation": "site-review-z1sAR0CDwBH2sfxkq9S0BVsatUbx50wWcDdENT-1nXM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Section 9 sentence extends Proposition 4.16 to N ≤ m. The anchored clauses cover its base data, H1, perturbation family, H2, ratio on the closed simplex, one relatively open dense set with null complement, the fixed measure coordinates, and uniqueness across all levels. The baseline ratio in the manuscript follows from the kernel identity and positive denominator under H2. Its derivation explains why the final implication captures uniqueness of an existing insensitive distribution. The preceding Section 9 question about removing B1 keeps B2 and has a different conclusion. The proofs for N > m and the later TrureTuring refutation are attributed to their respective sources.",
+  "source_digest": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860",
+  "target_id": "proposition"
+}

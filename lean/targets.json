@@ -24,6 +24,30 @@
           "value": "本题问当谱模态数不超过位置数时，偶然出现的不敏感分布是否仍在所有水平中泛型地唯一。"
         }
       },
+      "review": {
+        "boundary_cases": "N = m is included and N or m below two is excluded. Competitor coordinates may vanish. The spectral interval excludes both endpoints. The level is not restricted to the distinguished value.",
+        "correspondence": {
+          "conclusion": "For each choice of these data there is one relatively open dense set G with Lebesgue-null complement, on which every H2-admissible perturbation has the distinguished distribution as its only insensitive distribution across all levels.",
+          "correspondence": "Matrix entries and finite index types encode the spectral coefficients. The perturbation subtype gives relative topology. Its first-column deletion is a linear coordinate isomorphism for the measure clause. The coupling ratio and positivity are inlined.",
+          "definitions": "Proposition 4.15 defines the perturbation kernel and affine B. Section 2.2 supplies the two spectral sums and coupling ratio, and Definition 2.2 defines insensitivity at a real level on the closed simplex.",
+          "hypotheses": "The fixed data are natural dimensions at least two, strictly positive real amplitudes A, an interior probability vector, positive beta, and H1 for real functions on the open unit interval. H2 is checked for each applicable perturbation.",
+          "reviewer": "site-review-z1sAR0CDwBH2sfxkq9S0BVsatUbx50wWcDdENT-1nXM",
+          "scope": "This is the universal affirmative N ≤ m extension posed by Vega Coso without a duality or rank premise. The paper proves Proposition 4.16 for N > m. The later TrureTuring disproof applies to the universal extension by the equality case.",
+          "source_statement": "The last sentence of the full-rank paragraph in Section 9, on printed and PDF page 18, asks about the N ≤ m case of Proposition 4.16 in arXiv:2610.16454v1. Proposition 4.16 starts on page 11 and Remark 4.17 on page 12 confirms the unsettled range."
+        },
+        "dependencies": "The source correspondence rests on Section 2.2, Definition 2.2, Propositions 4.15 and 4.16, Remark 4.17, and Section 9. The frozen proposition imports Mathlib only. The fixed TrureTuring dependency is confined to the separate disproof file.",
+        "domains": "Site weights are real vectors with unit sum, strictly positive for the distinguished vector and nonnegative for competitors. The spectral parameter belongs to the open real interval (0,1), the mode and site indices are finite, and the candidate level is real.",
+        "evidence": {
+          "audit_sha256": "620a366efa4857a32b80cee0c0df9e115ebd8b16c2a9cfbebc21b9783a2f6c7b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c453a47f7098d9d1faa5d31afaca0f6fd26397fe89edac3a9354bcb6db4c91c"
+        },
+        "nonvacuity": "Strict positivity of the first distinguished weight gives a free coordinate model for the perturbation space. H2 implies that the denominator is positive on the entire closed simplex. The pinned upstream equality case gives a nonempty relatively open family satisfying H2.",
+        "preparer": "site-publication-5572c78a2f2334722af91a55197aa846bd97d544",
+        "reviewer": "site-review-z1sAR0CDwBH2sfxkq9S0BVsatUbx50wWcDdENT-1nXM",
+        "source_sha256": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860",
+        "target_digest": "ad6e8c92b2bf9319a59013039728f2b45614cc8251cbb1e00ace4bf68c49e800"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "5572c78a2f2334722af91a55197aa846bd97d544",
         "sha256": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad6e8c92b2bf9319a59013039728f2b45614cc8251cbb1e00ace4bf68c49e800"
     }
   }
