@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082915-CE35-VegaCosoSpectralDualityGenericUniquenessNLeM",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N,m\\ge 2$ be integers with $N\\le m$. Take a real $N\\times m$ matrix $A$ with strictly positive entries, a probability vector $\\pi$ with all entries strictly positive, a real $\\beta>0$, and $N$ linearly independent functions $f_\\nu\\colon(0,1)\\to\\mathbb R$. Write $\\mathcal D=\\{D\\in\\mathbb R^{N\\times m}:D\\pi=0\\}$ and, for each $D\\in\\mathcal D$, put $B=\\beta A+D$. Define\n$$\nu_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma) A_{\\nu z},\n\\qquad\ns_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)(A_{\\nu z}+B_{\\nu z}).\n$$\nFor a probability vector $q$ on the $m$ sites and a perturbation satisfying $s_z(\\gamma)>0$ for every $z$ and $\\gamma\\in(0,1)$, define\n$$\nC_D(q,\\gamma)=\\frac{\\sum_z q_z u_z(\\gamma)}{\\sum_z q_z s_z(\\gamma)}.\n$$\nIs it true that for every such choice of $N,m,A,\\pi,\\beta$ and $(f_\\nu)$, there is a relatively open dense set $G\\subseteq\\mathcal D$ whose complement has Lebesgue measure zero in $\\mathcal D$, such that for each $D\\in G$ satisfying the positivity condition above, every $q$ in the closed probability simplex with $C_D(q,\\gamma)=c$ for all $\\gamma\\in(0,1)$ at some real level $c$ must satisfy $q=\\pi$?\n\nThe relation $D\\pi=0$ gives $C_D(\\pi,\\gamma)=1/(1+\\beta)$ under the same positivity condition.",
+          "title": "Generic Uniqueness of Insensitive Distributions for N ≤ m (Vega Coso)",
+          "value": "The question asks whether accidental insensitivity stays generically unique across all levels when the number of spectral modes does not exceed the number of sites."
+        },
+        "zh": {
+          "statement": "设整数 $N,m\\ge 2$ 满足 $N\\le m$。取各项严格为正的实 $N\\times m$ 矩阵 $A$、各分量严格为正的概率向量 $\\pi$、实数 $\\beta>0$，以及 $N$ 个线性无关的函数 $f_\\nu\\colon(0,1)\\to\\mathbb R$。记 $\\mathcal D=\\{D\\in\\mathbb R^{N\\times m}:D\\pi=0\\}$。对每个 $D\\in\\mathcal D$，令 $B=\\beta A+D$，并定义\n$$\nu_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma) A_{\\nu z},\n\\qquad\ns_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)(A_{\\nu z}+B_{\\nu z}).\n$$\n扰动满足对每个位置 $z$ 和每个 $\\gamma\\in(0,1)$ 均有 $s_z(\\gamma)>0$ 时，对 $m$ 个位置上的概率向量 $q$ 定义\n$$\nC_D(q,\\gamma)=\\frac{\\sum_z q_z u_z(\\gamma)}{\\sum_z q_z s_z(\\gamma)}.\n$$\n问对上述每一组 $N,m,A,\\pi,\\beta$ 和 $(f_\\nu)$，是否都存在 $\\mathcal D$ 中相对开且稠密的集合 $G$，其补集在 $\\mathcal D$ 中的勒贝格测度为零，并且对每个满足上述正性条件的 $D\\in G$，闭概率单纯形中的任一 $q$ 若在某个实数水平 $c$ 上对所有 $\\gamma\\in(0,1)$ 满足 $C_D(q,\\gamma)=c$，则必有 $q=\\pi$？\n\n在同一正性条件下，由 $D\\pi=0$ 可得 $C_D(\\pi,\\gamma)=1/(1+\\beta)$。",
+          "title": "谱对偶中 N ≤ m 时不敏感分布的泛型唯一性（Vega Coso）",
+          "value": "本题问当谱模态数不超过位置数时，偶然出现的不敏感分布是否仍在所有水平中泛型地唯一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Antonio Vega Coso"
+        ],
+        "locator": "§9, “The exact role of full rank,” final sentence, p. 18 (PDF p. 18). The range refers to Proposition 4.16 in §4.6, p. 11.",
+        "path": "README.md",
+        "prior_credit": "Vega Coso posed the extension in §9 of arXiv:2610.16454v1. The TrureTuring project later formally refuted it at the cited commit. Its declaration rules out an open dense uniqueness set already for N = m = 2, so it also rules out one with null complement.",
+        "revision": "5572c78a2f2334722af91a55197aa846bd97d544",
+        "sha256": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860"
+      },
+      "state": "preparing",
+      "target_digest": "ad6e8c92b2bf9319a59013039728f2b45614cc8251cbb1e00ace4bf68c49e800"
+    }
+  }
 }
