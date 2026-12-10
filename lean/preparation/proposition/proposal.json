@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,m\\ge 2$ be integers with $N\\le m$. Take a real $N\\times m$ matrix $A$ with strictly positive entries, a probability vector $\\pi$ with all entries strictly positive, a real $\\beta>0$",
+      "id": "dimensions-and-base-data",
+      "lean_fragment": "  ∀ (N m : ℕ) (A : Matrix (Fin N) (Fin m) ℝ) (π : Fin m → ℝ)\n    (β : ℝ) (f : Fin N → Set.Ioo (0 : ℝ) 1 → ℝ),\n    2 ≤ N → 2 ≤ m → N ≤ m →\n    (∀ ν z, 0 < A ν z) → ((∀ z, 0 < π z) ∧ ∑ z, π z = 1) →\n    0 < β → LinearIndependent ℝ f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$N$ linearly independent functions $f_\\nu\\colon(0,1)\\to\\mathbb R$",
+      "id": "spectral-family-H1",
+      "lean_fragment": "(f : Fin N → Set.Ioo (0 : ℝ) 1 → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathcal D=\\{D\\in\\mathbb R^{N\\times m}:D\\pi=0\\}$ and, for each $D\\in\\mathcal D$, put $B=\\beta A+D$.",
+      "id": "perturbation-kernel",
+      "lean_fragment": "∃ G : Set {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0},",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nu_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma) A_{\\nu z},\n\\qquad\ns_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)(A_{\\nu z}+B_{\\nu z}).\n$$\nFor a probability vector $q$ on the $m$ sites and a perturbation satisfying $s_z(\\gamma)>0$ for every $z$ and $\\gamma\\in(0,1)$, define",
+      "id": "spectral-sums-and-H2",
+      "lean_fragment": "        (∀ z (γ : Set.Ioo (0 : ℝ) 1),\n          0 < ∑ ν, f ν γ * (A ν z + (β * A ν z + D.1 ν z))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_D(q,\\gamma)=\\frac{\\sum_z q_z u_z(\\gamma)}{\\sum_z q_z s_z(\\gamma)}.\n$$",
+      "id": "coupling-and-closed-simplex",
+      "lean_fragment": "          ((∀ z, 0 ≤ π' z) ∧ ∑ z, π' z = 1) →\n          (∀ γ : Set.Ioo (0 : ℝ) 1,\n            (∑ z, π' z * (∑ ν, f ν γ * A ν z)) /\n              (∑ z, π' z * (∑ ν, f ν γ * (A ν z + (β * A ν z + D.1 ν z)))) = c) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such choice of $N,m,A,\\pi,\\beta$ and $(f_\\nu)$, there is a relatively open dense set $G\\subseteq\\mathcal D$ whose complement has Lebesgue measure zero in $\\mathcal D$,",
+      "id": "open-dense-and-null-complement",
+      "lean_fragment": "    ∃ G : Set {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0},\n      IsOpen G ∧ Dense G ∧\n      MeasureTheory.volume\n        (Set.image\n          (fun (D : {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0})\n            (i : Fin N × {z : Fin m // z.val ≠ 0}) => D.val i.1 i.2.val)\n          Gᶜ) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the Lebesgue measure on $\\mathcal D$, use the coordinates obtained by dropping the first column of $D$. The discarded column is uniquely determined by $D\\pi=0$ because the first entry of $\\pi$ is positive.",
+      "id": "first-column-coordinates",
+      "lean_fragment": "          (fun (D : {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0})\n            (i : Fin N × {z : Fin m // z.val ≠ 0}) => D.val i.1 i.2.val)\n          Gᶜ) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for each $D\\in G$ satisfying the positivity condition above, every $q$ in the closed probability simplex with $C_D(q,\\gamma)=c$ for all $\\gamma\\in(0,1)$ at some real level $c$ must satisfy $q=\\pi$?",
+      "id": "global-uniqueness-at-any-level",
+      "lean_fragment": "      ∀ D : {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0},\n        D ∈ G →\n        (∀ z (γ : Set.Ioo (0 : ℝ) 1),\n          0 < ∑ ν, f ν γ * (A ν z + (β * A ν z + D.1 ν z))) →\n        ∀ (π' : Fin m → ℝ) (c : ℝ),\n          ((∀ z, 0 ≤ π' z) ∧ ∑ z, π' z = 1) →\n          (∀ γ : Set.Ioo (0 : ℝ) 1,\n            (∑ z, π' z * (∑ ν, f ν γ * A ν z)) /\n              (∑ z, π' z * (∑ ν, f ν γ * (A ν z + (β * A ν z + D.1 ν z)))) = c) →\n          π' = π",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5572c78a2f2334722af91a55197aa846bd97d544",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the universal extension, including the full-measure genericity condition and the closed simplex. The cited formal disproof rules out the extension already at two modes and two sites.",
+      "credit": "Juan Antonio Vega Coso posed the question in arXiv:2610.16454v1, Section 9. TrureTuring supplies the later formal disproof at the fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The question tests whether accidental insensitivity remains generically unique when there are at least as many sites as modes, with every constant response level taken into account.",
+      "statement": "Let $N,m\\ge 2$ be integers with $N\\le m$. Take a real $N\\times m$ matrix $A$ with strictly positive entries, a probability vector $\\pi$ with all entries strictly positive, a real $\\beta>0$, and $N$ linearly independent functions $f_\\nu\\colon(0,1)\\to\\mathbb R$. Write $\\mathcal D=\\{D\\in\\mathbb R^{N\\times m}:D\\pi=0\\}$ and, for each $D\\in\\mathcal D$, put $B=\\beta A+D$. Define\n$$\nu_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma) A_{\\nu z},\n\\qquad\ns_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)(A_{\\nu z}+B_{\\nu z}).\n$$\nFor a probability vector $q$ on the $m$ sites and a perturbation satisfying $s_z(\\gamma)>0$ for every $z$ and $\\gamma\\in(0,1)$, define\n$$\nC_D(q,\\gamma)=\\frac{\\sum_z q_z u_z(\\gamma)}{\\sum_z q_z s_z(\\gamma)}.\n$$\nIs it true that for every such choice of $N,m,A,\\pi,\\beta$ and $(f_\\nu)$, there is a relatively open dense set $G\\subseteq\\mathcal D$ whose complement has Lebesgue measure zero in $\\mathcal D$, such that for each $D\\in G$ satisfying the positivity condition above, every $q$ in the closed probability simplex with $C_D(q,\\gamma)=c$ for all $\\gamma\\in(0,1)$ at some real level $c$ must satisfy $q=\\pi$?\n\nThe relation $D\\pi=0$ gives $C_D(\\pi,\\gamma)=1/(1+\\beta)$ under the same positivity condition.",
+      "title": "Generic Uniqueness of Insensitive Distributions for N ≤ m (Vega Coso)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述固定原文的全称扩展，保留闭概率单纯形和泛型集合补集零测的要求。所引形式化否证已在两个模态和两个位置给出反例。",
+      "credit": "Juan Antonio Vega Coso 在 arXiv:2610.16454v1 第 9 节提出问题。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 给出后续形式化否证。",
+      "motivation": "命题检验位置数不少于谱模态数时，偶然出现的不敏感分布是否仍具有泛型唯一性，并把所有常值水平纳入同一个命题。",
+      "statement": "设整数 $N,m\\ge 2$ 满足 $N\\le m$。取各项严格为正的实 $N\\times m$ 矩阵 $A$、各分量严格为正的概率向量 $\\pi$、实数 $\\beta>0$，以及 $N$ 个线性无关的函数 $f_\\nu\\colon(0,1)\\to\\mathbb R$。记 $\\mathcal D=\\{D\\in\\mathbb R^{N\\times m}:D\\pi=0\\}$。对每个 $D\\in\\mathcal D$，令 $B=\\beta A+D$，并定义\n$$\nu_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma) A_{\\nu z},\n\\qquad\ns_z(\\gamma)=\\sum_{\\nu=1}^N f_\\nu(\\gamma)(A_{\\nu z}+B_{\\nu z}).\n$$\n扰动满足对每个位置 $z$ 和每个 $\\gamma\\in(0,1)$ 均有 $s_z(\\gamma)>0$ 时，对 $m$ 个位置上的概率向量 $q$ 定义\n$$\nC_D(q,\\gamma)=\\frac{\\sum_z q_z u_z(\\gamma)}{\\sum_z q_z s_z(\\gamma)}.\n$$\n问对上述每一组 $N,m,A,\\pi,\\beta$ 和 $(f_\\nu)$，是否都存在 $\\mathcal D$ 中相对开且稠密的集合 $G$，其补集在 $\\mathcal D$ 中的勒贝格测度为零，并且对每个满足上述正性条件的 $D\\in G$，闭概率单纯形中的任一 $q$ 若在某个实数水平 $c$ 上对所有 $\\gamma\\in(0,1)$ 满足 $C_D(q,\\gamma)=c$，则必有 $q=\\pi$？\n\n在同一正性条件下，由 $D\\pi=0$ 可得 $C_D(\\pi,\\gamma)=1/(1+\\beta)$。",
+      "title": "谱对偶中 N ≤ m 时不敏感分布的泛型唯一性（Vega Coso）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082915-CE35-VegaCosoSpectralDualityGenericUniquenessNLeM",
+  "review_scope": {
+    "boundary_cases": "N = m is included and N or m below two is excluded. Competitor coordinates may vanish. The spectral interval excludes both endpoints. The level is not restricted to the distinguished value.",
+    "correspondence": {
+      "conclusion": "For each choice of these data there is one relatively open dense set G with Lebesgue-null complement, on which every H2-admissible perturbation has the distinguished distribution as its only insensitive distribution across all levels.",
+      "correspondence": "Matrix entries and finite index types encode the spectral coefficients. The perturbation subtype gives relative topology. Its first-column deletion is a linear coordinate isomorphism for the measure clause. The coupling ratio and positivity are inlined.",
+      "definitions": "Proposition 4.15 defines the perturbation kernel and affine B. Section 2.2 supplies the two spectral sums and coupling ratio, and Definition 2.2 defines insensitivity at a real level on the closed simplex.",
+      "hypotheses": "The fixed data are natural dimensions at least two, strictly positive real amplitudes A, an interior probability vector, positive beta, and H1 for real functions on the open unit interval. H2 is checked for each applicable perturbation.",
+      "reviewer": "site-review-z1sAR0CDwBH2sfxkq9S0BVsatUbx50wWcDdENT-1nXM",
+      "scope": "This is the universal affirmative N ≤ m extension posed by Vega Coso without a duality or rank premise. The paper proves Proposition 4.16 for N > m. The later TrureTuring disproof applies to the universal extension by the equality case.",
+      "source_statement": "The last sentence of the full-rank paragraph in Section 9, on printed and PDF page 18, asks about the N ≤ m case of Proposition 4.16 in arXiv:2610.16454v1. Proposition 4.16 starts on page 11 and Remark 4.17 on page 12 confirms the unsettled range."
+    },
+    "dependencies": "The source correspondence rests on Section 2.2, Definition 2.2, Propositions 4.15 and 4.16, Remark 4.17, and Section 9. The frozen proposition imports Mathlib only. The fixed TrureTuring dependency is confined to the separate disproof file.",
+    "domains": "Site weights are real vectors with unit sum, strictly positive for the distinguished vector and nonnegative for competitors. The spectral parameter belongs to the open real interval (0,1), the mode and site indices are finite, and the candidate level is real.",
+    "nonvacuity": "Strict positivity of the first distinguished weight gives a free coordinate model for the perturbation space. H2 implies that the denominator is positive on the entire closed simplex. The pinned upstream equality case gives a nonempty relatively open family satisfying H2.",
+    "preparer": "site-publication-5572c78a2f2334722af91a55197aa846bd97d544",
+    "reviewer": "site-review-z1sAR0CDwBH2sfxkq9S0BVsatUbx50wWcDdENT-1nXM",
+    "source_sha256": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860",
+    "target_digest": "ad6e8c92b2bf9319a59013039728f2b45614cc8251cbb1e00ace4bf68c49e800"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Antonio Vega Coso"
+    ],
+    "locator": "§9, “The exact role of full rank,” final sentence, p. 18 (PDF p. 18). The range refers to Proposition 4.16 in §4.6, p. 11.",
+    "path": "README.md",
+    "prior_credit": "Vega Coso posed the extension in §9 of arXiv:2610.16454v1. The TrureTuring project later formally refuted it at the cited commit. Its declaration rules out an open dense uniqueness set already for N = m = 2, so it also rules out one with null complement.",
+    "revision": "5572c78a2f2334722af91a55197aa846bd97d544",
+    "sha256": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860"
+  },
+  "source_digest": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860",
+  "sources": {
+    "README.md": {
+      "sha256": "25a3abf406ba726d664ce308d9a25fa8f82279241e5c1d566fe7681a0c215860"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Set\n\n-- Measure the complement in coordinates obtained by dropping the first column.\ndef wishpool_target_prop : Prop :=\n  ∀ (N m : ℕ) (A : Matrix (Fin N) (Fin m) ℝ) (π : Fin m → ℝ)\n    (β : ℝ) (f : Fin N → Set.Ioo (0 : ℝ) 1 → ℝ),\n    2 ≤ N → 2 ≤ m → N ≤ m →\n    (∀ ν z, 0 < A ν z) → ((∀ z, 0 < π z) ∧ ∑ z, π z = 1) →\n    0 < β → LinearIndependent ℝ f →\n    ∃ G : Set {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0},\n      IsOpen G ∧ Dense G ∧\n      MeasureTheory.volume\n        (Set.image\n          (fun (D : {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0})\n            (i : Fin N × {z : Fin m // z.val ≠ 0}) => D.val i.1 i.2.val)\n          Gᶜ) = 0 ∧\n      ∀ D : {D : Matrix (Fin N) (Fin m) ℝ // D.mulVec π = 0},\n        D ∈ G →\n        (∀ z (γ : Set.Ioo (0 : ℝ) 1),\n          0 < ∑ ν, f ν γ * (A ν z + (β * A ν z + D.1 ν z))) →\n        ∀ (π' : Fin m → ℝ) (c : ℝ),\n          ((∀ z, 0 ≤ π' z) ∧ ∑ z, π' z = 1) →\n          (∀ γ : Set.Ioo (0 : ℝ) 1,\n            (∑ z, π' z * (∑ ν, f ν γ * A ν z)) /\n              (∑ z, π' z * (∑ ν, f ν γ * (A ν z + (β * A ν z + D.1 ν z)))) = c) →\n          π' = π\n",
+    "state": "preparing",
+    "target_digest": "ad6e8c92b2bf9319a59013039728f2b45614cc8251cbb1e00ace4bf68c49e800"
+  },
+  "target_id": "proposition"
+}
